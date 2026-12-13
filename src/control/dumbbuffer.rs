@@ -19,6 +19,13 @@ pub struct DumbBuffer {
     pub(crate) handle: buffer::Handle,
 }
 
+impl DumbBuffer {
+    /// Length of the buffer, in bytes
+    pub fn length(&self) -> usize {
+        self.length
+    }
+}
+
 /// Mapping of a [`DumbBuffer`]
 pub struct DumbMapping<'a> {
     pub(crate) _phantom: core::marker::PhantomData<&'a ()>,
